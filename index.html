@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMAQT Yanbu'ul Qur'an 7 - Full Code Documentation</title>
+  <meta name="description" content="Complete source code for SMAQT Yanbu'ul Qur'an 7 School Administration System">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/typescript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      min-height: 100vh;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .header h1 {
+      font-size: 2.5em;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .header p {
+      font-size: 1.1em;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .navigation {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .navigation h2 {
+      color: #f59e0b;
+      font-size: 1.3em;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 12px 16px;
+      background: #334155;
+      color: #e2e8f0;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-size: 0.95em;
+    }
+
+    .nav-link:hover {
+      background: #475569;
+      color: #667eea;
+      transform: translateX(5px);
+    }
+
+    .section {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .section-header {
+      border-bottom: 2px solid #475569;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      color: #667eea;
+      font-size: 1.8em;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-header .file-path {
+      font-size: 0.9em;
+      color: #94a3b8;
+      margin-top: 5px;
+      font-family: 'Monaco', 'Courier New', monospace;
+    }
+
+    .code-block {
+      background: #0d1117;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 20px 0;
+      border: 1px solid #30363d;
+    }
+
+    .code-block pre {
+      margin: 0;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .code-block code {
+      font-family: 'Fira Code', 'Monaco', 'Courier New', monospace;
+      font-size: 0.9em;
+      line-height: 1.6;
+    }
+
+    .description {
+      background: #334155;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border-left: 4px solid #667eea;
+    }
+
+    .description h3 {
+      color: #f59e0b;
+      font-size: 1.2em;
+      margin-bottom: 10px;
+    }
+
+    .description ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .description li {
+      padding: 5px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .description li:before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #22c55e;
+      font-weight: bold;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .stat-card {
+      background: #334155;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat-card .value {
+      font-size: 2em;
+      font-weight: 700;
+      color: #667eea;
+    }
+
+    .stat-card .label {
+      color: #94a3b8;
+      font-size: 0.9em;
+      margin-top: 5px;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #667eea;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      border: none;
+      font-size: 1.5em;
+    }
+
+    .back-to-top:hover {
+      background: #764ba2;
+      transform: translateY(-5px);
+    }
+
+    .footer {
+      background: #1e293b;
+      padding: 30px 20px;
+      text-align: center;
+      margin-top: 50px;
+      border-top: 2px solid #475569;
+    }
+
+    .footer p {
+      color: #94a3b8;
+      margin: 5px 0;
+    }
+
+    .footer a {
+      color: #667eea;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 1.8em;
+      }
+
+      .section {
+        padding: 20px;
+      }
+
+      .section-header h2 {
+        font-size: 1.4em;
+      }
+
+      .code-block code {
+        font-size: 0.85em;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #667eea;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📚 SMAQT Yanbu'ul Qur'an 7</h1>
+    <p>Complete Source Code Documentation - Sistem Administrasi Kelas Digital</p>
+    <p style="margin-top: 10px; font-size: 0.9em;">SMA Qur'an Terpadu Yanbu'ul Qur'an 7 Bogor</p>
+  </div>
+
+  <div class="container">
+    <!-- Navigation -->
+    <div class="navigation">
+      <h2>📑 Quick Navigation</h2>
+      <div class="nav-grid">
+        <a href="#overview" class="nav-link">📊 Project Overview</a>
+        <a href="#main-app" class="nav-link">🎯 Main Application</a>
+        <a href="#components" class="nav-link">🧩 Components</a>
+        <a href="#api-routes" class="nav-link">🔌 API Routes</a>
+        <a href="#database" class="nav-link">💾 Database Schema</a>
+        <a href="#config" class="nav-link">⚙️ Configuration</a>
+        <a href="#deployment" class="nav-link">🚀 Deployment</a>
+        <a href="#turbopack" class="nav-link">⚡ Turbopack</a>
+        <a href="#html-files" class="nav-link">🌐 HTML Files</a>
+        <a href="#scripts" class="nav-link">📜 Scripts</a>
+      </div>
+    </div>
+
+    <!-- Overview Section -->
+    <div class="section" id="overview">
+      <div class="section-header">
+        <h2>📊 Project Overview</h2>
+      </div>
+
+      <div class="description">
+        <h3>Project Information</h3>
+        <ul>
+          <li><strong>Project Name:</strong> SMAQT Yanbu'ul Qur'an 7 - Sistem Administrasi Digital</li>
+          <li><strong>Framework:</strong> Next.js 16.1.1 with App Router & Turbopack</li>
+          <li><strong>Language:</strong> TypeScript 5</li>
+          <li><strong>Styling:</strong> Tailwind CSS 4</li>
+          <li><strong>Database:</strong> SQLite (via Prisma ORM)</li>
+          <li><strong>UI Components:</strong> shadcn/ui with Radix UI</li>
+          <li><strong>State Management:</strong> Zustand</li>
+          <li><strong>Developer:</strong> Dede Hermawan, S.E.</li>
+          <li><strong>Yayasan:</strong> As-Sa'adiyah Ar-Rahimiyah Karunia Abadi</li>
+        </ul>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="value">59</div>
+          <div class="label">Students</div>
+        </div>
+        <div class="stat-card">
+          <div class="value">17</div>
+          <div class="label">Teachers</div>
+        </div>
+        <div class="stat-card">
+          <div class="value">3</div>
+          <div class="label">Classes</div>
+        </div>
+        <div class="stat-card">
+          <div class="value">18</div>
+          <div class="label">Subjects</div>
+        </div>
+        <div class="stat-card">
+          <div class="value">10+</div>
+          <div class="label">Features</div>
+        </div>
+      </div>
+
+      <div class="description">
+        <h3>Features</h3>
+        <ul>
+          <li>Dashboard with real-time statistics</li>
+          <li>Student management (CRUD operations)</li>
+          <li>Teacher management with subjects</li>
+          <li>Class management</li>
+          <li>Subject management</li>
+          <li>Attendance tracking</li>
+          <li>Score management</li>
+          <li>Report generation with letterhead</li>
+          <li>User management</li>
+          <li>Backup & restore database</li>
+          <li>PWA support</li>
+        </ul>
+      </div>
+
+      <div class="description">
+        <h3>Project Structure</h3>
+        <ul>
+          <li><strong>src/app/</strong> - Next.js App Router pages & API routes</li>
+          <li><strong>src/components/</strong> - React components</li>
+          <li><strong>src/lib/</strong> - Utilities & database connection</li>
+          <li><strong>src/store/</strong> - Zustand state management</li>
+          <li><strong>src/hooks/</strong> - Custom React hooks</li>
+          <li><strong>prisma/</strong> - Database schema</li>
+          <li><strong>db/</strong> - SQLite database files</li>
+          <li><strong>server/app/</strong> - Static HTML files (index, error, 404)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="section" id="main-app">
+      <div class="section-header">
+        <h2>🎯 Main Application Files</h2>
+      </div>
+
+      <!-- Main Page -->
+      <div class="file-section">
+        <h3 style="color: #f59e0b; margin-bottom: 10px;">src/app/page.tsx</h3>
+        <p class="file-path" style="font-family: 'Monaco', 'Courier New', monospace; color: #94a3b8; margin-bottom: 15px;">/home/z/my-project/src/app/page.tsx</p>
+
+        <div class="code-block">
+          <pre><code class="language-typescript">'use client';
+
+// SMAQT Yanbu'ul Qur'an 7 Bogor - Sistem Administrasi Kelas Digital
+
+import { useEffect, useState } from 'react';
+import { useAuthStore } from '@/store/auth';
+import { useUIStore } from '@/store/ui';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
+import { GraduationCap, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import LoginScreen from '@/components/LoginScreen';
+import MainLayout from '@/components/MainLayout';
+import Dashboard from '@/components/Dashboard';
+import Students from '@/components/Students';
+import Teachers from '@/components/Teachers';
+import Subjects from '@/components/Subjects';
+import Classes from '@/components/Classes';
+import Attendance from '@/components/Attendance';
+import Scores from '@/components/Scores';
+import Users from '@/components/Users';
+import Reports from '@/components/Reports';
+import Backup from '@/components/Backup';
+
+export default function Home() {
+  const [isInitialized, setIsInitialized] = useState(false);
+  const [initError, setInitError] = useState&lt;string | null&gt;(null);
+  const { isAuthenticated } = useAuthStore();
+  const { currentPage } = useUIStore();
+  const [dataLoaded, setDataLoaded] = useState(false);
+
+  useEffect(() => {
+    // Force clear cache on mount
+    console.log('[App] Clearing cache and initializing...');
+    localStorage.clear();
+    sessionStorage.clear();
+
+    // Initialize default data
+    const initializeData = async () => {
+      try {
+        const response = await fetch('/api/init', { 
+          method: 'POST',
+          cache: 'no-store',
+          headers: {
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
+          }
+        });
+        if (!response.ok) {
+          const data = await response.json();
+          throw new Error(data.error || 'Gagal menginisialisasi data');
+        }
+        setIsInitialized(true);
+        setDataLoaded(true);
+        console.log('[App] Initialization successful');
+      } catch (error) {
+        console.error('[App] Init error:', error);
+        setInitError(error instanceof Error ? error.message : 'Terjadi kesalahan');
+        setIsInitialized(true);
+        setDataLoaded(true);
+      }
+    };
+
+    initializeData();
+  }, []);
+
+  const forceReloadData = async () => {
+    console.log('[App] Force reloading data...');
+    try {
+      const [studentsRes, teachersRes] = await Promise.all([
+        fetch('/api/students', { cache: 'no-store' }),
+        fetch('/api/teachers', { cache: 'no-store' }),
+      ]);
+
+      const students = await studentsRes.json();
+      const teachers = await teachersRes.json();
+
+      console.log('[App] Data reloaded:', {
+        students: students.data?.length || 0,
+        teachers: teachers.data?.length || 0,
+      });
+
+      window.location.reload();
+    } catch (error) {
+      console.error('[App] Reload error:', error);
+    }
+  };
+
+  const renderContent = () => {
+    switch (currentPage) {
+      case 'dashboard': return &lt;Dashboard /&gt;;
+      case 'students': return &lt;Students /&gt;;
+      case 'teachers': return &lt;Teachers /&gt;;
+      case 'subjects': return &lt;Subjects /&gt;;
+      case 'classes': return &lt;Classes /&gt;;
+      case 'attendance': return &lt;Attendance /&gt;;
+      case 'scores': return &lt;Scores /&gt;;
+      case 'users': return &lt;Users /&gt;;
+      case 'reports': return &lt;Reports /&gt;;
+      case 'backup': return &lt;Backup /&gt;;
+      default: return &lt;Dashboard /&gt;;
+    }
+  };
+
+  if (!isInitialized) {
+    return (
+      &lt;div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 to-blue-800"&gt;
+        &lt;Card className="w-full max-w-md mx-4"&gt;
+          &lt;CardHeader className="text-center"&gt;
+            &lt;div className="flex justify-center mb-4"&gt;
+              &lt;div className="bg-blue-600 p-4 rounded-full"&gt;
+                &lt;GraduationCap className="h-12 w-12 text-white" /&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;CardTitle&gt;SMAQT YANBU'UL QUR'AN 7&lt;/CardTitle&gt;
+            &lt;CardDescription&gt;Memuat sistem administrasi...&lt;/CardDescription&gt;
+          &lt;/CardHeader&gt;
+          &lt;CardContent className="flex justify-center"&gt;
+            &lt;Loader2 className="h-8 w-8 animate-spin text-blue-600" /&gt;
+          &lt;/CardContent&gt;
+        &lt;/Card&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  if (initError) {
+    return (
+      &lt;div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 to-blue-800"&gt;
+        &lt;Card className="w-full max-w-md mx-4"&gt;
+          &lt;CardHeader&gt;
+            &lt;CardTitle className="text-destructive"&gt;Terjadi Kesalahan&lt;/CardTitle&gt;
+          &lt;/CardHeader&gt;
+          &lt;CardContent&gt;
+            &lt;Alert variant="destructive"&gt;
+              &lt;AlertCircle className="h-4 w-4" /&gt;
+              &lt;AlertDescription&gt;{initError}&lt;/AlertDescription&gt;
+            &lt;/Alert&gt;
+            &lt;Button className="w-full mt-4" onClick={forceReloadData}&gt;
+              &lt;RefreshCw className="mr-2 h-4 w-4" /&gt;
+              Muat Ulang Data
+            &lt;/Button&gt;
+          &lt;/CardContent&gt;
+        &lt;/Card&gt;
+      &lt;/div&gt;
+    );
+  }
+
+  if (!isAuthenticated) {
+    return &lt;LoginScreen /&gt;;
+  }
+
+  return &lt;&gt;&lt;MainLayout&gt;{renderContent()}&lt;/MainLayout&gt;&lt;/&gt;;
+}</code></pre>
+        </div>
+      </div>
+
+      <!-- Layout -->
+      <div class="file-section">
+        <h3 style="color: #f59e0b; margin-bottom: 10px; margin-top: 30px;">src/app/layout.tsx</h3>
+        <p class="file-path" style="font-family: 'Monaco', 'Courier New', monospace; color: #94a3b8; margin-bottom: 15px;">/home/z/my-project/src/app/layout.tsx</p>
+
+        <div class="code-block">
+          <pre><code class="language-typescript">import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import { Toaster } from "@/components/ui/toaster";
+
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: {
+    default: "SMAQT Yanbu'ul Qur'an 7 - Sistem Administrasi Digital",
+    template: "%s | SMAQT Yanbu'ul Qur'an 7"
+  },
+  description: "Sistem Administrasi Kelas Digital Terintegrasi SMA Qur'an Terpadu Yanbu'ul Qur'an 7 Bogor - Yayasan As-Sa'adiyah Ar-Rahimiyah Karunia Abadi",
+  keywords: [
+    "SMAQT", "SMA Qur'an Terpadu", "Yanbu'ul Qur'an 7",
+    "Sistem Administrasi Sekolah", "Sistem Administrasi Digital",
+    "Next.js", "TypeScript", "Bogor", "Jawa Barat", "SMAQT Bogor"
+  ],
+  authors: [
+    { name: "Dede Hermawan, S.E.", url: "https://smaqt-yanbul-quran-7.com" }
+  ],
+  creator: "SMAQT Yanbu'ul Qur'an 7",
+  publisher: "Yayasan As-Sa'adiyah Ar-Rahimiyah Karunia Abadi",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'),
+  alternates: { canonical: '/' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '32x32', type: 'image/x-icon' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'id_ID',
+    alternateLocale: ['en_US'],
+    url: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000',
+    title: "SMAQT Yanbu'ul Qur'an 7 - Sistem Administrasi Digital",
+    siteName: "SMAQT Yanbu'ul Qur'an 7 Bogor",
+    description: "Sistem Administrasi Kelas Digital Terintegrasi SMA Qur'an Terpadu Yanbu'ul Qur'an 7 Bogor",
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'SMAQT Yanbu\'ul Qur\'an 7 Bogor - Sistem Administrasi Digital',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "SMAQT Yanbu'ul Qur'an 7 - Sistem Administrasi Digital",
+    description: "Sistem Administrasi Kelas Digital Terintegrasi SMA Qur'an Terpadu Yanbu'ul Qur'an 7 Bogor",
+    images: ['/og-image.png'],
+    creator: '@smaqt_yanbul_quran_7',
+    site: '@smaqt_yanbul_quran_7',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  verification: { google: 'google-site-verification-code' },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    &lt;html lang="id" suppressHydrationWarning&gt;
+      &lt;head&gt;
+        &lt;meta name="theme-color" content="#2563eb" /&gt;
+        &lt;meta name="msapplication-TileColor" content="#2563eb" /&gt;
+        &lt;meta name="application-name" content="SMAQT Yanbu'ul Qur'an 7" /&gt;
+        &lt;meta name="apple-mobile-web-app-capable" content="yes" /&gt;
+        &lt;meta name="apple-mobile-web-app-status-bar-style" content="default" /&gt;
+        &lt;meta name="apple-mobile-web-app-title" content="SMAQT" /&gt;
+      &lt;/head&gt;
+      &lt;body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}&gt;
+        {children}
+        &lt;Toaster /&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+        </div>
+      </div>
+
+      <!-- Login Screen -->
+      <div class="file-section">
+        <h3 style="color: #f59e0b; margin-bottom: 10px; margin-top: 30px;">src/components/LoginScreen.tsx</h3>
+        <p class="file-path" style="font-family: 'Monaco', 'Courier New', monospace; color: #94a3b8; margin-bottom: 15px;">/home/z/my-project/src/components/LoginScreen.tsx</p>
+
+        <div class="code-block">
+          <pre><code class="language-typescript">'use client';
+
+import { useState } from 'react';
+import { useAuthStore } from '@/store/auth';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
+import { GraduationCap, Loader2, AlertCircle } from 'lucide-react';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+
+export default function LoginScreen() {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [role, setRole] = useState&lt;'admin' | 'teacher'&gt;('admin');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+  const login = useAuthStore((state) => state.login);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setIsLoading(true);
+
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password, role }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Login gagal');
+      }
+
+      login(data.user);
+
+      setTimeout(() => {
+        window.location.href = window.location.href;
+      }, 500);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Terjadi kesalahan saat login');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    &lt;div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 to-blue-800 p-4"&gt;
+      &lt;Card className="w-full max-w-md"&gt;
+        &lt;CardHeader className="text-center space-y-4"&gt;
+          &lt;div className="flex justify-center"&gt;
+            &lt;div className="bg-blue-600 p-4 rounded-full"&gt;
+              &lt;GraduationCap className="h-12 w-12 text-white" /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;CardTitle className="text-2xl"&gt;SMAQT YANBU'UL QUR'AN 7 BOGOR&lt;/CardTitle&gt;
+            &lt;CardDescription className="mt-2"&gt;Sistem Administrasi Kelas Digital&lt;/CardDescription&gt;
+          &lt;/div&gt;
+        &lt;/CardHeader&gt;
+
+        &lt;CardContent&gt;
+          &lt;form onSubmit={handleLogin} className="space-y-4"&gt;
+            {error && (
+              &lt;Alert variant="destructive"&gt;
+                &lt;AlertCircle className="h-4 w-4" /&gt;
+                &lt;AlertDescription&gt;{error}&lt;/AlertDescription&gt;
+              &lt;/Alert&gt;
+            )}
+
+            &lt;div className="space-y-2"&gt;
+              &lt;Label htmlFor="username"&gt;Username&lt;/Label&gt;
+              &lt;Input id="username" type="text" placeholder="Masukkan username Anda"
+                value={username} onChange={(e) => setUsername(e.target.value)} required disabled={isLoading} /&gt;
+            &lt;/div&gt;
+
+            &lt;div className="space-y-2"&gt;
+              &lt;Label htmlFor="password"&gt;Password&lt;/Label&gt;
+              &lt;Input id="password" type="password" placeholder="Masukkan password Anda"
+                value={password} onChange={(e) => setPassword(e.target.value)} required disabled={isLoading} /&gt;
+            &lt;/div&gt;
+
+            &lt;div className="space-y-2"&gt;
+              &lt;Label htmlFor="role"&gt;Login Sebagai&lt;/Label&gt;
+              &lt;Select value={role} onValueChange={(value: 'admin' | 'teacher') => setRole(value)} disabled={isLoading}&gt;
+                &lt;SelectTrigger&gt;&lt;SelectValue placeholder="Pilih role" /&gt;&lt;/SelectTrigger&gt;
+                &lt;SelectContent&gt;
+                  &lt;SelectItem value="admin"&gt;Administrator&lt;/SelectItem&gt;
+                  &lt;SelectItem value="teacher"&gt;Guru&lt;/SelectItem&gt;
+                &lt;/SelectContent&gt;
+              &lt;/Select&gt;
+            &lt;/div&gt;
+
+            &lt;Button type="submit" className="w-full" disabled={isLoading}&gt;
+              {isLoading ? (
+                &lt;&gt;&lt;Loader2 className="mr-2 h-4 w-4 animate-spin" /&gt;Memproses...&lt;/&gt;
+              ) : 'Masuk ke Sistem'}
+            &lt;/Button&gt;
+
+            &lt;div className="mt-6 p-4 bg-muted rounded-lg space-y-2 text-sm"&gt;
+              &lt;p className="font-semibold"&gt;Informasi Login:&lt;/p&gt;
+              &lt;p className="text-muted-foreground"&gt;Gunakan username dan password yang diberikan oleh administrator sistem.&lt;/p&gt;
+              &lt;p className="text-muted-foreground"&gt;Jika mengalami masalah login, hubungi administrator sekolah.&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/form&gt;
+        &lt;/CardContent&gt;
+
+        &lt;div className="px-6 pb-6 text-center text-sm text-muted-foreground"&gt;
+          &copy; 2026 SMAQT Yanbu'ul Qur'an 7 Bogor | Dikembangkan oleh: Dede Hermawan, S.E.
+        &lt;/div&gt;
+      &lt;/Card&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Components Section -->
+    <div class="section" id="components">
+      <div class="section-header">
+        <h2>🧩 Components</h2>
+      </div>
+
+      <div class="description">
+        <h3>Dashboard Component</h3>
+        <p style="margin-bottom: 10px;">Main dashboard showing statistics and system info</p>
+      </div>
+
+      <div class="file-section">
+        <h3 style="color: #f59e0b; margin-bottom: 10px;">src/components/Dashboard.tsx (Partial)</h3>
+        <div class="code-block">
+          <pre><code class="language-typescript">'use client';
+
+import { useEffect, useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Users, UserCheck, BookOpen, School, ClipboardCheck } from 'lucide-react';
+
+interface DashboardStats {
+  totalStudents: number;
+  totalTeachers: number;
+  totalSubjects: number;
+  totalClasses: number;
+  totalAttendance: number;
+}
+
+export default function Dashboard() {
+  const [stats, setStats] = useState&lt;DashboardStats&gt;({
+    totalStudents: 0,
+    totalTeachers: 0,
+    totalSubjects: 0,
+    totalClasses: 0,
+    totalAttendance: 0,
+  });
+  const [isLoading, setIsLoading] = useState(true);
+
+  const fetchStats = async (retryCount = 0) => {
+    try {
+      const [studentsRes, teachersRes, subjectsRes, classesRes, attendanceRes] = await Promise.all([
+        fetch('/api/students', { cache: 'no-store', headers: { 'Cache-Control': 'no-cache' } }),
+        fetch('/api/teachers', { cache: 'no-store', headers: { 'Cache-Control': 'no-cache' } }),
+        fetch('/api/subjects', { cache: 'no-store', headers: { 'Cache-Control': 'no-cache' } }),
+        fetch('/api/classes', { cache: 'no-store', headers: { 'Cache-Control': 'no-cache' } }),
+        fetch('/api/attendance', { cache: 'no-store', headers: { 'Cache-Control': 'no-cache' } }),
+      ]);
+
+      const [students, teachers, subjects, classes, attendance] = await Promise.all([
+        studentsRes.json(), teachersRes.json(), subjectsRes.json(), classesRes.json(), attendanceRes.json()
+      ]);
+
+      setStats({
+        totalStudents: students.data?.length || 0,
+        totalTeachers: teachers.data?.length || 0,
+        totalSubjects: subjects.data?.length || 0,
+        totalClasses: classes.data?.length || 0,
+        totalAttendance: attendance.data?.length || 0,
+      });
+    } catch (error) {
+      if (retryCount &lt; 3) {
+        setTimeout(() => fetchStats(retryCount + 1), 2000);
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchStats();
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') fetchStats(0);
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, []);
+
+  const statCards = [
+    { title: 'Total Siswa', value: stats.totalStudents, icon: Users, color: 'text-blue-600', bgColor: 'bg-blue-600', description: 'Siswa terdaftar' },
+    { title: 'Total Guru', value: stats.totalTeachers, icon: UserCheck, color: 'text-green-600', bgColor: 'bg-green-600', description: 'Guru aktif' },
+    { title: 'Mata Pelajaran', value: stats.totalSubjects, icon: BookOpen, color: 'text-purple-600', bgColor: 'bg-purple-600', description: 'Mata pelajaran aktif' },
+    { title: 'Kelas', value: stats.totalClasses, icon: School, color: 'text-orange-600', bgColor: 'bg-orange-600', description: 'Kelas aktif' },
+    { title: 'Total Absensi', value: stats.totalAttendance, icon: ClipboardCheck, color: 'text-teal-600', bgColor: 'bg-teal-600', description: 'Record absensi' },
+  ];
+
+  if (isLoading) {
+    return &lt;div className="space-y-6"&gt;&lt;div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"&gt;
+      {[1,2,3,4,5].map((i) => (
+        &lt;Card key={i}&gt;&lt;CardHeader className="flex flex-row items-center justify-between pb-2"&gt;
+          &lt;Skeleton className="h-4 w-20" /&gt;&lt;Skeleton className="h-8 w-8 rounded-full" /&gt;&lt;/CardHeader&gt;
+          &lt;CardContent&gt;&lt;Skeleton className="h-8 w-16" /&gt;&lt;/CardContent&gt;&lt;/Card&gt;
+      ))}
+    &lt;/div&gt;&lt;/div&gt;;
+  }
+
+  return (
+    &lt;div className="space-y-6"&gt;
+      &lt;div&gt;&lt;h2 className="text-2xl font-bold tracking-tight"&gt;Dashboard&lt;/h2&gt;
+        &lt;p className="text-muted-foreground"&gt;Ringkasan data administrasi sekolah&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"&gt;
+        {statCards.map((card) => {
+          const Icon = card.icon;
+          return (
+            &lt;Card key={card.title}&gt;
+              &lt;CardHeader className="flex flex-row items-center justify-between pb-2"&gt;
+                &lt;CardTitle className="text-sm font-medium"&gt;{card.title}&lt;/CardTitle&gt;
+                &lt;div className={`${card.bgColor} p-2 rounded-lg`}&gt;&lt;Icon className={`h-5 w-5 text-white`} /&gt;&lt;/div&gt;
+              &lt;/CardHeader&gt;
+              &lt;CardContent&gt;
+                &lt;div className="text-2xl font-bold"&gt;{card.value}&lt;/div&gt;
+                &lt;p className="text-xs text-muted-foreground mt-1"&gt;{card.description}&lt;/p&gt;
+              &lt;/CardContent&gt;
+            &lt;/Card&gt;
+          );
+        })}
+      &lt;/div&gt;
+
+      &lt;Card&gt;
+        &lt;CardHeader&gt;&lt;CardTitle&gt;Selamat Datang di Sistem Administrasi SMAQT&lt;/CardTitle&gt;&lt;/CardHeader&gt;
+        &lt;CardContent&gt;
+          &lt;p className="text-muted-foreground"&gt;
+            Sistem administrasi kelas digital ini dirancang untuk membantu pengelolaan data siswa, guru,
+            absensi, nilai, dan berbagai aspek administrasi lainnya di SMAQT Yanbu'ul Qur'an 7 Bogor.
+          &lt;/p&gt;
+        &lt;/CardContent&gt;
+      &lt;/Card&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Database Section -->
+    <div class="section" id="database">
+      <div class="section-header">
+        <h2>💾 Database Schema</h2>
+      </div>
+
+      <div class="description">
+        <h3>Prisma Schema</h3>
+        <ul>
+          <li><strong>User:</strong> Authentication and authorization</li>
+          <li><strong>Student:</strong> Student data and information</li>
+          <li><strong>Teacher:</strong> Teacher data with subject assignments</li>
+          <li><strong>Subject:</strong> Subject/Mapel management</li>
+          <li><strong>Class:</strong> Class/Kelas management</li>
+          <li><strong>Attendance:</strong> Student attendance records</li>
+          <li><strong>Score:</strong> Student scores/grades</li>
+        </ul>
+      </div>
+
+      <div class="file-section">
+        <h3 style="color: #f59e0b; margin-bottom: 10px;">prisma/schema.prisma</h3>
+        <div class="code-block">
+          <pre><code class="language-typescript">generator client { provider = "prisma-client-js" }
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  name      String
+  role      String
+  status    String   @default("active")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Student {
+  id          String    @id @default(cuid())
+  nis         String    @unique
+  name        String
+  class       String
+  gender      String
+  birthDate   DateTime
+  address     String?
+  phone       String?
+  parentName  String?
+  status      String    @default("active")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  attendance  Attendance[]
+  scores      Score[]
+}
+
+model Teacher {
+  id        String   @id @default(cuid())
+  nip       String   @unique
+  name      String
+  gender    String
+  subjectId String?
+  phone     String?
+  address   String?
+  status    String   @default("active")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  subject   Subject? @relation(fields: [subjectId], references: [id])
+}
+
+model Subject {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  name        String
+  description String?
+  status      String    @default("active")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  teachers    Teacher[]
+  scores      Score[]
+}
+
+model Class {
+  id              String  @id @default(cuid())
+  name            String  @unique
+  level           String
+  homeroomTeacher String?
+  status          String  @default("active")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Attendance {
+  id        String   @id @default(cuid())
+  studentId String
+  date      DateTime
+  status    String
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  student   Student  @relation(fields: [studentId], references: [id])
+}
+
+model Score {
+  id           String   @id @default(cuid())
+  studentId    String
+  subjectId    String
+  score        Float
+  semester     String
+  academicYear String
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  student      Student  @relation(fields: [studentId], references: [id])
+  subject      Subject  @relation(fields: [subjectId], references: [id])
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="file-section" style="margin-top: 30px;">
+        <h3 style="color: #f59e0b; margin-bottom: 10px;">src/lib/db.ts</h3>
+        <div class="code-block">
+          <pre><code class="language-typescript">import { PrismaClient } from '@prisma/client'
+
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined
+}
+
+export const db =
+  globalForPrisma.prisma ??
+  new PrismaClient({
+    log: ['query'],
+  })
+
+if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = db</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- State Management -->
+    <div class="section">
+      <div class="section-header">
+        <h2>🗃️ State Management (Zustand)</h2>
+      </div>
+
+      <div class="file-section">
+        <h3 style="color: #f59e0b; margin-bottom: 10px;">src/store/auth.ts</h3>
+        <div class="code-block">
+          <pre><code class="language-typescript">import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+interface User {
+  id: string;
+  username: string;
+  name: string;
+  role: 'admin' | 'teacher';
+}
+
+interface AuthState {
+  user: User | null;
+  isAuthenticated: boolean;
+  login: (user: User) => void;
+  logout: () => void;
+}
+
+export const useAuthStore = create&lt;AuthState&gt;()(
+  persist(
+    (set) => ({
+      user: null,
+      isAuthenticated: false,
+      login: (user) => set({ user, isAuthenticated: true }),
+      logout: () => set({ user: null, isAuthenticated: false }),
+    }),
+    { name: 'auth-storage' }
+  )
+);</code></pre>
+        </div>
+      </div>
+
+      <div class="file-section" style="margin-top: 30px;">
+        <h3 style="color: #f59e0b; margin-bottom: 10px;">src/store/ui.ts</h3>
+        <div class="code-block">
+          <pre><code class="language-typescript">import { create } from 'zustand';
+
+type PageType = 'dashboard' | 'students' | 'teachers' | 'attendance' | 'subjects' | 'scores' | 'classes' | 'users' | 'reports' | 'backup';
+
+interface UIState {
+  currentPage: PageType;
+  isSidebarOpen: boolean;
+  setCurrentPage: (page: PageType) => void;
+  toggleSidebar: () => void;
+  setSidebarOpen: (open: boolean) => void;
+}
+
+export const useUIStore = create&lt;UIState&gt;((set) => ({
+  currentPage: 'dashboard',
+  isSidebarOpen: false,
+  setCurrentPage: (page) => set({ currentPage: page }),
+  toggleSidebar: () => set((state) => ({ isSidebarOpen: !state.isSidebarOpen })),
+  setSidebarOpen: (open) => set({ isSidebarOpen: open }),
+}));</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- API Routes -->
+    <div class="section" id="api-routes">
+      <div class="section-header">
+        <h2>🔌 API Routes</h2>
+      </div>
+
+      <div class="description">
+        <h3>Available API Endpoints</h3>
+        <ul>
+          <li><strong>POST /api/auth/login</strong> - User authentication</li>
+          <li><strong>GET/POST/PUT/DELETE /api/students</strong> - Student CRUD</li>
+          <li><strong>GET/POST/PUT/DELETE /api/teachers</strong> - Teacher CRUD</li>
+          <li><strong>GET/POST/PUT/DELETE /api/classes</strong> - Class CRUD</li>
+          <li><strong>GET/POST/PUT/DELETE /api/subjects</strong> - Subject CRUD</li>
+          <li><strong>GET/POST/PUT/DELETE /api/attendance</strong> - Attendance CRUD</li>
+          <li><strong>GET/POST/PUT/DELETE /api/scores</strong> - Score CRUD</li>
+          <li><strong>GET/POST /api/reports</strong> - Report generation</li>
+          <li><strong>GET/POST /api/backup</strong> - Backup & restore</li>
+        </ul>
+      </div>
+
+      <div class="file-section">
+        <h3 style="color: #f59e0b; margin-bottom: 10px;">src/app/api/students/route.ts</h3>
+        <div class="code-block">
+          <pre><code class="language-typescript">import { NextRequest, NextResponse } from 'next/server';
+
+export async function GET(request: NextRequest) {
+  try {
+    const { db } = await import('@/lib/db');
+    const students = await db.student.findMany({ orderBy: { createdAt: 'desc' } });
+    return NextResponse.json({ success: true, data: students });
+  } catch (error) {
+    return NextResponse.json({ error: 'Gagal mengambil data siswa' }, { status: 500 });
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const { db } = await import('@/lib/db');
+    const body = await request.json();
+    const { nis, name, class: studentClass, gender, birthDate, address, phone, parentName, status } = body;
+
+    const student = await db.student.create({
+      data: {
+        nis, name, class: studentClass, gender, birthDate: new Date(birthDate),
+        address, phone, parentName, status: status || 'active',
+      },
+    });
+
+    return NextResponse.json({ success: true, data: student });
+  } catch (error) {
+    return NextResponse.json({ error: 'Gagal menambahkan siswa baru' }, { status: 500 });
+  }
+}
+
+export async function PUT(request: NextRequest) {
+  try {
+    const { db } = await import('@/lib/db');
+    const body = await request.json();
+    const { id, nis, name, class: studentClass, gender, birthDate, address, phone, parentName, status } = body;
+
+    const student = await db.student.update({
+      where: { id },
+      data: { nis, name, class: studentClass, gender, birthDate: new Date(birthDate), address, phone, parentName, status },
+    });
+
+    return NextResponse.json({ success: true, data: student });
+  } catch (error) {
+    return NextResponse.json({ error: 'Gagal mengupdate data siswa' }, { status: 500 });
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  try {
+    const { db } = await import('@/lib/db');
+    const { searchParams } = request.nextUrl;
+    const id = searchParams.get('id');
+
+    await db.student.delete({ where: { id } });
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    return NextResponse.json({ error: 'Gagal menghapus siswa' }, { status: 500 });
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="file-section" style="margin-top: 30px;">
+        <h3 style="color: #f59e0b; margin-bottom: 10px;">src/app/api/auth/login/route.ts</h3>
+        <div class="code-block">
+          <pre><code class="language-typescript">import { db } from '@/lib/db';
+import { NextRequest, NextResponse } from 'next/server';
+
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.json();
+    const { username, password, role } = body;
+
+    const user = await db.user.findFirst({
+      where: { username, password, role, status: 'active' },
+    });
+
+    if (!user) {
+      return NextResponse.json({ error: 'Username atau password salah' }, { status: 401 });
+    }
+
+    return NextResponse.json({
+      success: true,
+      user: { id: user.id, username: user.username, name: user.name, role: user.role },
+    });
+  } catch (error) {
+    return NextResponse.json({ error: 'Terjadi kesalahan saat login' }, { status: 500 });
+  }
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Configuration -->
+    <div class="section" id="config">
+      <div class="section-header">
+        <h2>⚙️ Configuration Files</h2>
+      </div>
+
+      <div class="file-section">
+        <h3 style="color: #f59e0b; margin-bottom: 10px;">package.json</h3>
+        <div class="code-block">
+          <pre><code class="language-json">{
+  "name": "nextjs_tailwind_shadcn_ts",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000 2>&1 | tee dev.log",
+    "build": "next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
+    "start": "NODE_ENV=production bun .next/standalone/server.js 2>&1 | tee server.log",
+    "lint": "eslint .",
+    "db:push": "prisma db push",
+    "db:generate": "prisma generate"
+  },
+  "dependencies": {
+    "next": "^16.1.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@prisma/client": "^6.11.1",
+    "prisma": "^6.11.1",
+    "zustand": "^5.0.6",
+    "lucide-react": "^0.525.0",
+    "framer-motion": "^12.23.2",
+    "date-fns": "^4.1.0",
+    "sonner": "^2.0.6",
+    "@radix-ui/react-accordion": "^1.2.11",
+    "@radix-ui/react-alert-dialog": "^1.1.14",
+    "@radix-ui/react-avatar": "^1.1.10",
+    "@radix-ui/react-checkbox": "^1.3.2",
+    "@radix-ui/react-dialog": "^1.1.14",
+    "@radix-ui/react-dropdown-menu": "^2.1.15",
+    "@radix-ui/react-label": "^2.1.7",
+    "@radix-ui/react-popover": "^1.1.14",
+    "@radix-ui/react-select": "^2.2.5",
+    "@radix-ui/react-separator": "^1.1.7",
+    "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-switch": "^1.2.5",
+    "@radix-ui/react-tabs": "^1.1.12",
+    "@radix-ui/react-toast": "^1.2.14",
+    "@radix-ui/react-tooltip": "^1.2.7",
+    "z-ai-web-dev-sdk": "^0.0.16",
+    "zod": "^4.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="file-section" style="margin-top: 30px;">
+        <h3 style="color: #f59e0b; margin-bottom: 10px;">next.config.ts</h3>
+        <div class="code-block">
+          <pre><code class="language-typescript">import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  output: "standalone",
+
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Domain', value: 'smaqt-yanbul-quran-7.com' },
+          { key: 'X-Application', value: 'SMAQT Yanbu\'ul Qur\'an 7 - Sistem Administrasi Digital' },
+          { key: 'X-School-Name', value: 'SMA Qur\'an Terpadu Yanbu\'ul Qur\'an 7 Bogor' },
+        ],
+      },
+    ];
+  },
+
+  async rewrites() {
+    return [
+      { source: '/api/:path*', destination: '/api/:path*' },
+    ];
+  },
+
+  env: {
+    NEXT_PUBLIC_APP_NAME: 'SMAQT Yanbu\'ul Qur\'an 7',
+    NEXT_PUBLIC_DOMAIN: process.env.NEXT_PUBLIC_DOMAIN || 'localhost',
+    NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000',
+  },
+
+  typescript: { ignoreBuildErrors: true },
+  reactStrictMode: false,
+
+  images: {
+    remotePatterns: [
+      { protocol: 'https', hostname: '**' },
+      { protocol: 'http', hostname: 'localhost' },
+    ],
+  },
+};
+
+export default nextConfig;</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deployment -->
+    <div class="section" id="deployment">
+      <div class="section-header">
+        <h2>🚀 Deployment Configuration</h2>
+      </div>
+
+      <div class="file-section">
+        <h3 style="color: #f59e0b; margin-bottom: 10px;">vercel.json</h3>
+        <div class="code-block">
+          <pre><code class="language-json">{
+  "name": "smaqt-yanbul-quran-7",
+  "version": 2,
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "regions": ["sin1"],
+  "env": {
+    "NEXT_PUBLIC_DOMAIN": "smaqt-yanbul-quran-7.com",
+    "NEXT_PUBLIC_APP_URL": "https://smaqt-yanbul-quran-7.com"
+  },
+  "headers": [
+    {
+      "source": "/:path*",
+      "headers": [
+        { "key": "X-Domain", "value": "smaqt-yanbul-quran-7.com" },
+        { "key": "X-Application", "value": "SMAQT Yanbu'ul Qur'an 7 - Sistem Administrasi Digital" }
+      ]
+    }
+  ],
+  "crons": []
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="file-section" style="margin-top: 30px;">
+        <h3 style="color: #f59e0b; margin-bottom: 10px;">.env.railway</h3>
+        <div class="code-block">
+          <pre><code class="language-bash">DATABASE_URL="file:./db/custom.db"
+NODE_ENV=production
+PORT=3000</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Turbopack -->
+    <div class="section" id="turbopack">
+      <div class="section-header">
+        <h2>⚡ Turbopack Configuration</h2>
+      </div>
+
+      <div class="description">
+        <h3>Turbopack Features</h3>
+        <ul>
+          <li>700x faster than Webpack for dev server</li>
+          <li>10x faster for updates</li>
+          <li>Built with Rust for maximum performance</li>
+          <li>Integrated with Next.js 13+</li>
+        </ul>
+      </div>
+
+      <div class="file-section">
+        <h3 style="color: #f59e0b; margin-bottom: 10px;">turbopack.config.ts</h3>
+        <div class="code-block">
+          <pre><code class="language-typescript">import type { TurbopackConfig } from 'next';
+
+const config: TurbopackConfig = {
+  experimental: {
+    turbo: {
+      resolveAlias: {
+        '@': './src',
+        '@/components': './src/components',
+        '@/lib': './src/lib',
+        '@/hooks': './src/hooks',
+        '@/store': './src/store',
+        '@/app': './src/app',
+      },
+      cssModules: {
+        mode: 'local',
+        localIdentName: '[local]_[hash:base64:5]',
+      },
+      css: {
+        minimize: process.env.NODE_ENV === 'production',
+        sourceMap: process.env.NODE_ENV !== 'production',
+      },
+      images: {
+        deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+        imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+        formats: ['image/avif', 'image/webp'],
+        minimumCacheTTL: 60,
+      },
+    },
+  },
+
+  optimizePackageImports: [
+    '@radix-ui/react-accordion', '@radix-ui/react-alert-dialog', '@radix-ui/react-avatar',
+    '@radix-ui/react-checkbox', '@radix-ui/react-dialog', '@radix-ui/react-dropdown-menu',
+    '@radix-ui/react-label', '@radix-ui/react-popover', '@radix-ui/react-select',
+    '@radix-ui/react-separator', '@radix-ui/react-slot', '@radix-ui/react-switch',
+    '@radix-ui/react-tabs', '@radix-ui/react-toast', 'lucide-react', 'framer-motion',
+  ],
+
+  productionBrowserSourceMaps: false,
+  reactStrictMode: false,
+  swcMinify: true,
+
+  compiler: {
+    removeConsole: process.env.NODE_ENV === 'production' ? {
+      exclude: ['error', 'warn'],
+    } : false,
+  },
+};
+
+export default config;</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTML Files -->
+    <div class="section" id="html-files">
+      <div class="section-header">
+        <h2>🌐 Static HTML Files</h2>
+      </div>
+
+      <div class="description">
+        <h3>Available HTML Files</h3>
+        <ul>
+          <li><strong>server/app/index.html</strong> - Landing page with loading animation</li>
+          <li><strong>server/app/_global-error.html</strong> - Global error page</li>
+          <li><strong>server/app/_not-found.html</strong> - 404 error page</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <div class="section" id="scripts">
+      <div class="section-header">
+        <h2>📜 Utility Scripts</h2>
+      </div>
+
+      <div class="file-section">
+        <h3 style="color: #f59e0b; margin-bottom: 10px;">deploy-to-railway.sh</h3>
+        <div class="code-block">
+          <pre><code class="language-bash">#!/bin/bash
+cd /home/z/my-project
+cp db/custom.db db/custom.db.backup
+git init
+git add .
+git commit -m "SMAQT deploy to Railway"
+git remote get-url origin > /dev/null 2>&1 || echo "⚠️  GitHub remote belum ada!"</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="section">
+      <div class="section-header">
+        <h2>🛠️ Technology Stack</h2>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card"><div class="value">16.1.1</div><div class="label">Next.js</div></div>
+        <div class="stat-card"><div class="value">19.0</div><div class="label">React</div></div>
+        <div class="stat-card"><div class="value">5</div><div class="label">TypeScript</div></div>
+        <div class="stat-card"><div class="value">4</div><div class="label">Tailwind CSS</div></div>
+        <div class="stat-card"><div class="value">6.11</div><div class="label">Prisma</div></div>
+        <div class="stat-card"><div class="value">5.0.6</div><div class="label">Zustand</div></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p><strong>&copy; 2026 SMAQT Yanbu'ul Qur'an 7 Bogor</strong></p>
+      <p>Sistem Administrasi Kelas Digital - Yayasan As-Sa'adiyah Ar-Rahimiyah Karunia Abadi</p>
+      <p style="margin-top: 10px;">Dikembangkan oleh: <a href="#">Dede Hermawan, S.E.</a></p>
+    </div>
+  </div>
+
+  <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => { hljs.highlightAll(); });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const backToTop = document.querySelector('.back-to-top');
+      if (backToTop) {
+        if (window.pageYOffset > 300) {
+          backToTop.style.opacity = '1';
+          backToTop.style.pointerEvents = 'auto';
+        } else {
+          backToTop.style.opacity = '0';
+          backToTop.style.pointerEvents = 'none';
+        }
+      }
+    });
+  </script>
+</body>
+</html></code></pre>
